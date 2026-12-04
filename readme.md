@@ -5,9 +5,8 @@ A responsive, Samsung One UI-inspired calculator PWA built with vanilla HTML, CS
 ## Features
 - Basic and scientific calculations: trigonometry, inverse trigonometry, logarithms, powers, roots, factorials and DEG/RAD
 - Calculation history stored on the device
-- Memory controls: MC, MR, M+, M− and MS
 - Unit conversion: length, weight, temperature, area, volume, speed and time
-- Currency conversion using Frankfurter exchange rates when online
+- Currency conversion using the Frankfurter API v1 when online
 - Selectable themes, keyboard support and responsive landscape layout
 - Service-worker caching for offline use
 
