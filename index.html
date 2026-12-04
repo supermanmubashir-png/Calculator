@@ -35,7 +35,7 @@ function render(){$("#expression").textContent=expr;try{$("#result").textContent
 function insert(v){expr+=v;render()}
 function factorial(n){if(n<0||n>170||!Number.isInteger(n))throw Error("Factorial needs a whole number from 0 to 170");let r=1;for(let i=2;i<=n;i++)r*=i;return r}
 function evaluate(input){
-let s=input.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/\bpi\b/gi,"Math.PI").replace(/\be\b/g,"Math.E").replace(/\bmod\b/g,"%").replace(/\^/g,"**").replace(/(\d+(?:\.\d+)?)%/g,"($1/100)").replace(/(\d+(?:\.\d+)?|\))!/g,"factorial($1)");
+let s=input.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/\bpi\b/gi,"("+Math.PI+")").replace(/\be\b/g,"("+Math.E+")").replace(/\bmod\b/g,"%").replace(/\^/g,"**").replace(/(\d+(?:\.\d+)?)%/g,"($1/100)").replace(/(\d+(?:\.\d+)?|\))!/g,"factorial($1)");
 const f={sin:x=>Math.sin(angle==="DEG"?x*Math.PI/180:x),cos:x=>Math.cos(angle==="DEG"?x*Math.PI/180:x),tan:x=>Math.tan(angle==="DEG"?x*Math.PI/180:x),asin:x=>angle==="DEG"?Math.asin(x)*180/Math.PI:Math.asin(x),acos:x=>angle==="DEG"?Math.acos(x)*180/Math.PI:Math.acos(x),atan:x=>angle==="DEG"?Math.atan(x)*180/Math.PI:Math.atan(x),log:Math.log10,ln:Math.log,sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs};
 s=s.replace(/\b(sin|cos|tan|asin|acos|atan|log|ln|sqrt|cbrt|abs)\(/g,(_,n)=>"f."+n+"(");
 if(!/^[\d\s.+\-*/%(),A-Za-z_]*$/.test(s)||/(?:window|document|constructor|prototype|globalThis)/i.test(s))throw Error("Invalid expression");
